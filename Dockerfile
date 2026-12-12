@@ -23,7 +23,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
     go build -trimpath -ldflags="-s -w -X main.version=${VERSION} -X main.buildDate=${BUILD_DATE}" -o proxtail ./cmd/proxtail
 
 # Runtime stage: Lightweight Alpine image running as an unprivileged user
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Install CA certificates for Tailscale control plane TLS verification
 RUN apk add --no-cache ca-certificates
